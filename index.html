@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027 ✨ สวัสดีปีใหม่</title>
+  <meta name="description" content="สุขสันต์วันปีใหม่ 2027 ขอให้เป็นปีที่เต็มไปด้วยความสุข ความสำเร็จ และรอยยิ้ม" />
+  <meta property="og:title" content="Happy New Year 2027 ✨ สวัสดีปีใหม่" />
+  <meta property="og:description" content="กดเข้ามาดูคำอวยพรปีใหม่และพลุฉลองปีใหม่กัน!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold-1: #fff6c7;
+      --gold-2: #ffd166;
+      --gold-3: #f4a261;
+      --bg-top: #040714;
+      --bg-mid: #0a1026;
+      --bg-bot: #141938;
+      --card-bg: rgba(12, 17, 38, 0.56);
+      --card-border: rgba(255, 214, 120, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 58%, var(--bg-bot) 100%);
+      color: #ffffff;
+      font-family: 'Kanit', system-ui, -apple-system, sans-serif;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    canvas#sky {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      cursor: pointer;
+    }
+
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      pointer-events: none;
+    }
+
+    .card {
+      pointer-events: none;
+      width: min(92vw, 440px);
+      padding: 32px 24px 26px;
+      border-radius: 26px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      text-align: center;
+      animation: cardIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      color: var(--gold-1);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .year {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(3.3rem, 13vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      background: linear-gradient(120deg, #fff6c7 0%, #ffd166 35%, #ff9f68 65%, #fff6c7 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 4.5s linear infinite;
+      filter: drop-shadow(0 4px 18px rgba(255, 209, 102, 0.35));
+      margin-bottom: 8px;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 200% center; }
+    }
+
+    .title-th {
+      font-size: clamp(1.35rem, 5vw, 1.75rem);
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .divider {
+      width: 64px;
+      height: 2px;
+      margin: 0 auto 16px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-2), transparent);
+    }
+
+    .wish {
+      font-size: clamp(0.95rem, 3.8vw, 1.06rem);
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(242, 245, 255, 0.92);
+      margin-bottom: 18px;
+      white-space: pre-line;
+    }
+
+    .from-line {
+      font-size: 0.92rem;
+      color: var(--gold-2);
+      font-weight: 400;
+      margin-bottom: 14px;
+    }
+
+    .hint {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.62);
+      letter-spacing: 0.02em;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sky"></canvas>
+
+  <main class="stage">
+    <section class="card" aria-label="New Year Greeting Card">
+      <div class="badge">✨ Happy New Year ✨</div>
+      <div class="year" id="yearText">2027</div>
+      <h1 class="title-th" id="titleText">สวัสดีปีใหม่ 2570</h1>
+      <div class="divider"></div>
+      <p class="wish" id="wishText">ขอให้ปีใหม่นี้เป็นปีที่ใจดีกับคุณ
+เต็มไปด้วยความสุข สุขภาพแข็งแรง
+สมหวังในทุกสิ่งที่ตั้งใจ
+และมีรอยยิ้มในทุกๆ วันนะคะ 🎆</p>
+      <p class="from-line" id="fromText"></p>
+
+      <p class="hint">แตะที่หน้าจอตรงไหนก็ได้เพื่อจุดพลุ ✨</p>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================
+    // แก้ไขข้อความอวยพรและชื่อผู้ส่งตรงนี้ได้เลย (หรือส่งผ่าน ?from=ชื่อ ใน URL)
+    // =========================================================
+    const CONFIG = {
+      year: "2027",
+      title: "สวัสดีปีใหม่ 2570",
+      wish: "ขอให้ปีใหม่นี้เป็นปีที่ใจดีกับคุณ\nเต็มไปด้วยความสุข สุขภาพแข็งแรง\nสมหวังในทุกสิ่งที่ตั้งใจ\nและมีรอยยิ้มในทุกๆ วันนะ ✨",
+      from: "" // เช่น "จาก: พิมพ์ชื่อของคุณตรงนี้"
+    };
+
+    // รองรับการส่งชื่อผ่าน URL เช่น ?from=Mint&to=ทุกคน
+    const params = new URLSearchParams(window.location.search);
+    const customFrom = params.get("from") || CONFIG.from;
+    const customTo = params.get("to");
+    const customWish = params.get("wish");
+
+    document.getElementById("yearText").textContent = CONFIG.year;
+    document.getElementById("titleText").textContent = customTo
+      ? `${CONFIG.title} • ถึง ${customTo}`
+      : CONFIG.title;
+    if (customWish) {
+      document.getElementById("wishText").textContent = customWish;
+    } else {
+      document.getElementById("wishText").textContent = CONFIG.wish;
+    }
+    const fromEl = document.getElementById("fromText");
+    if (customFrom) {
+      fromEl.textContent = `ส่งความสุขให้คุณ — ${customFrom}`;
+    } else {
+      fromEl.style.display = "none";
+    }
+
+    // =========================================================
+    // Web Audio API (เสียงพลุอัตโนมัติเมื่อแตะหน้าจอ)
+    // =========================================================
+    let audioCtx = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playPopSound() {
+      if (!audioCtx || audioCtx.state !== "running") return;
+      const now = audioCtx.currentTime;
+
+      // Soft low boom
+      const osc = audioCtx.createOscillator();
+      const oscGain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(140 + Math.random() * 60, now);
+      osc.frequency.exponentialRampToValueAtTime(36, now + 0.28);
+
+      oscGain.gain.setValueAtTime(0.18, now);
+      oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+
+      osc.connect(oscGain);
+      oscGain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.31);
+
+      // Gentle sparkle crackle
+      const bufferSize = Math.floor(audioCtx.sampleRate * 0.22);
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+      }
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(1800 + Math.random() * 900, now);
+      filter.Q.setValueAtTime(1.2, now);
+
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(0.12, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+      noise.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(audioCtx.destination);
+      noise.start(now);
+    }
+
+    // =========================================================
+    // Fireworks Canvas Engine
+    // =========================================================
+    const canvas = document.getElementById("sky");
+    const ctx = canvas.getContext("2d");
+
+    let W = 0;
+    let H = 0;
+    let DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+    const stars = [];
+    const rockets = [];
+    const particles = [];
+
+    const PALETTES = [
+      ["#ffd166", "#fff6c7", "#ff9f68"],
+      ["#ff5d8f", "#ffacc5", "#ffd166"],
+      ["#4cc9f0", "#a9def9", "#ffffff"],
+      ["#80ed99", "#c7f9cc", "#ffd166"],
+      ["#c77dff", "#e0aaff", "#72efdd"],
+      ["#ff7b00", "#ffb700", "#fff3b0"]
+    ];
+
+    function resize() {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * DPR);
+      canvas.height = Math.floor(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      initStars();
+    }
+
+    function initStars() {
+      stars.length = 0;
+      const count = Math.min(110, Math.floor((W * H) / 9000));
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * W,
+          y: Math.random() * H * 0.78,
+          r: Math.random() * 1.4 + 0.3,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.015 + Math.random() * 0.025
+        });
+      }
+    }
+
+    class Rocket {
+      constructor(startX, targetX, targetY) {
+        this.x = startX;
+        this.y = H + 10;
+        this.targetX = targetX;
+        this.targetY = targetY;
+        const dx = targetX - startX;
+        const dy = targetY - this.y;
+        const dist = Math.hypot(dx, dy);
+        const speed = 10 + Math.random() * 4;
+        this.vx = (dx / dist) * speed;
+        this.vy = (dy / dist) * speed;
+        this.trail = [];
+        this.palette = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+        this.exploded = false;
+      }
+
+      update() {
+        this.trail.push({ x: this.x, y: this.y });
+        if (this.trail.length > 7) this.trail.shift();
+
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.04; // subtle gravity
+
+        if (this.y <= this.targetY || this.vy >= -1) {
+          this.exploded = true;
+          explode(this.x, this.y, this.palette);
+        }
+      }
+
+      draw() {
+        if (this.trail.length < 2) return;
+        ctx.beginPath();
+        ctx.moveTo(this.trail[0].x, this.trail[0].y);
+        for (let i = 1; i < this.trail.length; i++) {
+          ctx.lineTo(this.trail[i].x, this.trail[i].y);
+        }
+        ctx.strokeStyle = this.palette[0];
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+      }
+    }
+
+    class Particle {
+      constructor(x, y, vx, vy, color, size, decay) {
+        this.x = x;
+        this.y = y;
+        this.px = x;
+        this.py = y;
+        this.vx = vx;
+        this.vy = vy;
+        this.color = color;
+        this.size = size;
+        this.alpha = 1;
+        this.decay = decay;
+        this.twinkle = Math.random() < 0.35;
+      }
+
+      update() {
+        this.px = this.x;
+        this.py = this.y;
+        this.vx *= 0.965;
+        this.vy *= 0.965;
+        this.vy += 0.065; // gravity
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+      }
+
+      draw() {
+        if (this.alpha <= 0) return;
+        const flicker = this.twinkle ? (0.55 + Math.random() * 0.45) : 1;
+        ctx.globalAlpha = Math.max(0, this.alpha * flicker);
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = this.size;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(this.px, this.py);
+        ctx.lineTo(this.x, this.y);
+        ctx.stroke();
+      }
+    }
+
+    function explode(x, y, palette) {
+      playPopSound();
+      const style = Math.random();
+      const count = style < 0.25 ? 56 : 78;
+
+      for (let i = 0; i < count; i++) {
+        let angle, speed;
+        if (style < 0.25) {
+          // Ring burst
+          angle = (i / count) * Math.PI * 2;
+          speed = 4.2 + Math.random() * 0.9;
+        } else {
+          // Classic chrysanthemum / willow burst
+          angle = Math.random() * Math.PI * 2;
+          speed = Math.pow(Math.random(), 0.55) * 6.5 + 1.1;
+        }
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        const size = Math.random() * 2 + 1.2;
+        const decay = 0.012 + Math.random() * 0.012;
+        particles.push(
+          new Particle(
+            x,
+            y,
+            Math.cos(angle) * speed,
+            Math.sin(angle) * speed,
+            color,
+            size,
+            decay
+          )
+        );
+      }
+    }
+
+    function launchFirework(targetX, targetY) {
+      const startX = W * (0.2 + Math.random() * 0.6);
+      const tx = targetX ?? W * (0.15 + Math.random() * 0.7);
+      const ty = targetY ?? H * (0.12 + Math.random() * 0.36);
+      rockets.push(new Rocket(startX, tx, ty));
+    }
+
+    function launchSalvo(count = 5) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          launchFirework(
+            W * (0.12 + Math.random() * 0.76),
+            H * (0.12 + Math.random() * 0.35)
+          );
+        }, i * 160);
+      }
+    }
+
+    let lastAuto = 0;
+    function loop(ts) {
+      requestAnimationFrame(loop);
+
+      // Trail fade effect
+      ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "rgba(6, 10, 26, 0.22)";
+      ctx.fillRect(0, 0, W, H);
+
+      // Draw twinkling stars
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        s.phase += s.speed;
+        const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(s.phase));
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Additive glow for fireworks
+      ctx.globalCompositeOperation = "lighter";
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        rockets[i].update();
+        rockets[i].draw();
+        if (rockets[i].exploded) rockets.splice(i, 1);
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        particles[i].update();
+        particles[i].draw();
+        if (particles[i].alpha <= 0) particles.splice(i, 1);
+      }
+
+      ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = 1;
+
+      if (ts - lastAuto > 950) {
+        lastAuto = ts;
+        launchFirework();
+        if (Math.random() < 0.35) {
+          setTimeout(() => launchFirework(), 220);
+        }
+      }
+    }
+
+    // Interactions: แตะตรงไหนของจอก็เป็นพลุและมีเสียง
+    window.addEventListener("pointerdown", (e) => {
+      ensureAudio();
+      launchFirework(e.clientX, e.clientY);
+    });
+
+    window.addEventListener("resize", resize);
+    resize();
+    launchSalvo(4);
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
