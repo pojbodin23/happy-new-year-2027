@@ -163,6 +163,169 @@
       color: rgba(255, 255, 255, 0.62);
       letter-spacing: 0.02em;
     }
+
+    .envelope-wrap {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .envelope-btn {
+      pointer-events: auto;
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 10px 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 400;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .envelope-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .envelope-btn:active {
+      transform: scale(0.95);
+    }
+
+    .envelope-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 1px 4px rgba(255, 255, 255, 0.35));
+    }
+
+    /* Reply Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(3, 6, 18, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      width: min(92vw, 400px);
+      padding: 24px 20px 20px;
+      border-radius: 22px;
+      background: rgba(14, 20, 44, 0.94);
+      border: 1px solid rgba(255, 214, 120, 0.32);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      text-align: left;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--gold-1);
+    }
+
+    .modal-close {
+      appearance: none;
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .field {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      margin-bottom: 10px;
+      user-select: text;
+    }
+
+    .field:focus {
+      border-color: var(--gold-2);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .field::placeholder {
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    textarea.field {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #1a1204;
+      background: linear-gradient(135deg, #ffd166, #f4a261);
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 209, 102, 0.3);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.97);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .form-status {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      text-align: center;
+      min-height: 1.2em;
+      color: var(--gold-1);
+    }
   </style>
 </head>
 <body>
@@ -181,8 +344,33 @@
       <p class="from-line" id="fromText"></p>
 
       <p class="hint">แตะที่หน้าจอตรงไหนก็ได้เพื่อจุดพลุ ✨</p>
+
+      <div class="envelope-wrap">
+        <button class="envelope-btn" id="envelopeBtn" type="button" aria-label="เขียนข้อความตอบกลับ">
+          <svg class="envelope-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="#ffffff" />
+            <path d="M3.5 6.5L12 13L20.5 6.5" stroke="#0a1026" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>เขียนข้อความตอบกลับ</span>
+        </button>
+      </div>
     </section>
   </main>
+
+  <div class="modal-backdrop" id="replyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">💌 เขียนข้อความตอบกลับ</h2>
+        <button class="modal-close" id="closeModalBtn" type="button" aria-label="ปิด">✕</button>
+      </div>
+      <form id="replyForm">
+        <input class="field" id="senderName" name="name" type="text" placeholder="ชื่อของเธอ (ไม่ใส่ก็ได้นะ)" maxlength="60" />
+        <textarea class="field" id="replyMessage" name="message" placeholder="พิมพ์ข้อความอวยพรหรือความในใจตรงนี้ได้เลย..." required maxlength="1000"></textarea>
+        <button class="submit-btn" id="submitReplyBtn" type="submit">ส่งข้อความ ✨</button>
+        <p class="form-status" id="formStatus"></p>
+      </form>
+    </div>
+  </div>
 
   <script>
     // =========================================================
@@ -192,7 +380,8 @@
       year: "2027",
       title: "สวัสดีปีใหม่ 2570",
       wish: "ขอให้ปีใหม่นี้เป็นปีที่ใจดีกับเธอ\nเต็มไปด้วยความสุข สุขภาพแข็งแรง\nสมหวังในทุกสิ่งที่ตั้งใจ\nและมีรอยยิ้มในทุกๆ วันนะ ✨",
-      from: "" // เช่น "จาก: พิมพ์ชื่อของคุณตรงนี้"
+      from: "", // เช่น "พิมพ์ชื่อของคุณตรงนี้"
+      formEndpoint: "https://formspree.io/f/xgayqvlr" // ใส่ลิงก์ Formspree เช่น "https://formspree.io/f/xxxxxxxx" เพื่อรับข้อความเข้าอีเมล
     };
 
     // รองรับการส่งชื่อผ่าน URL เช่น ?from=Mint&to=ทุกคน
@@ -513,10 +702,82 @@
       }
     }
 
-    // Interactions: แตะตรงไหนของจอก็เป็นพลุและมีเสียง
+    // Interactions: แตะตรงไหนของจอก็เป็นพลุและมีเสียง (ยกเว้นปุ่มซองจดหมายและหน้าต่างเขียนข้อความ)
     window.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("#envelopeBtn, #replyModal")) return;
       ensureAudio();
       launchFirework(e.clientX, e.clientY);
+    });
+
+    // Reply Modal & Form
+    const envelopeBtn = document.getElementById("envelopeBtn");
+    const replyModal = document.getElementById("replyModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const replyForm = document.getElementById("replyForm");
+    const submitReplyBtn = document.getElementById("submitReplyBtn");
+    const formStatus = document.getElementById("formStatus");
+    const replyMessage = document.getElementById("replyMessage");
+
+    function openModal() {
+      replyModal.classList.add("open");
+      formStatus.textContent = "";
+      setTimeout(() => replyMessage.focus(), 60);
+    }
+
+    function closeModal() {
+      replyModal.classList.remove("open");
+    }
+
+    envelopeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openModal();
+    });
+
+    closeModalBtn.addEventListener("click", closeModal);
+    replyModal.addEventListener("click", (e) => {
+      if (e.target === replyModal) closeModal();
+    });
+
+    replyForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value.trim() || "ไม่ระบุชื่อ";
+      const message = replyMessage.value.trim();
+      if (!message) return;
+
+      if (!CONFIG.formEndpoint) {
+        formStatus.textContent = "⚠️ ยังไม่ได้ใส่ลิงก์ Formspree (formEndpoint) ในไฟล์ index.html";
+        return;
+      }
+
+      submitReplyBtn.disabled = true;
+      submitReplyBtn.textContent = "กำลังส่ง...";
+      formStatus.textContent = "";
+
+      try {
+        const res = await fetch(CONFIG.formEndpoint, {
+          method: "POST",
+          headers: {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ name, message })
+        });
+
+        if (res.ok) {
+          formStatus.textContent = "ส่งข้อความเรียบร้อยแล้ว ขอบคุณนะ! 💌";
+          replyForm.reset();
+          ensureAudio();
+          launchSalvo(5);
+          setTimeout(closeModal, 1600);
+        } else {
+          formStatus.textContent = "ส่งไม่สำเร็จ ลองใหม่อีกครั้งนะ";
+        }
+      } catch {
+        formStatus.textContent = "เกิดข้อผิดพลาด ลองใหม่อีกครั้งนะ";
+      } finally {
+        submitReplyBtn.disabled = false;
+        submitReplyBtn.textContent = "ส่งข้อความ ✨";
+      }
     });
 
     window.addEventListener("resize", resize);
